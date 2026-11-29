@@ -7,11 +7,6 @@ from tkinter import ttk
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-
-# --------------------------------------------------
-# ENGINEERING CALCULATION FUNCTIONS
-# --------------------------------------------------
-
 def calculate_moment_of_area(width, height):
     I = (width * height**3) / 12
     return I
@@ -27,21 +22,12 @@ def calculate_max_stress(force, length, height, moment_of_area):
     sigma = (force * length * c) / moment_of_area
     return sigma
 
-
-# --------------------------------------------------
-# MATERIAL PROPERTIES
-# --------------------------------------------------
-
 materials = {
     "steel": {"E": 200e9, "yield_strength": 250e6},
     "aluminum": {"E": 69e9, "yield_strength": 276e6},
     "titanium": {"E": 116e9, "yield_strength": 880e6}
 }
 
-
-# --------------------------------------------------
-# MAIN APPLICATION WINDOW
-# --------------------------------------------------
 
 window = tk.Tk()
 
@@ -50,9 +36,6 @@ window.geometry("900x650")
 window.configure(bg="#F0F2F5")
 
 
-# --------------------------------------------------
-# MAIN CONTAINER AND PAGE NAVIGATION
-# --------------------------------------------------
 
 container = tk.Frame(window, bg="#F0F2F5")
 container.pack(fill="both", expand=True)
@@ -65,11 +48,6 @@ def show_page(page_name):
         page.pack_forget()
 
     pages[page_name].pack(fill="both", expand=True)
-
-
-# --------------------------------------------------
-# INPUT PAGE
-# --------------------------------------------------
 
 input_page = tk.Frame(container, bg="#F0F2F5")
 pages["input"] = input_page
@@ -139,10 +117,6 @@ for i, label_text in enumerate(labels):
     entries.append(entry)
 
 
-# --------------------------------------------------
-# RESULTS PAGE
-# --------------------------------------------------
-
 results_page = tk.Frame(container, bg="#F0F2F5")
 pages["results"] = results_page
 
@@ -193,9 +167,6 @@ back_button = tk.Button(
 
 back_button.pack(pady=20)
 
-# --------------------------------------------------
-# BEAM VISUALIZATION PAGE
-# --------------------------------------------------
 
 visualization_page = tk.Frame(
     container,
@@ -357,9 +328,6 @@ def create_beam_graph(length, force, E, I):
         fill="both",
         expand=True
     )
-# --------------------------------------------------
-# BEAM CALCULATION
-# --------------------------------------------------
 
 def calculate_beam():
 
@@ -462,12 +430,6 @@ def calculate_beam():
             "Please enter valid numerical values for beam dimensions and force."
         )
 
-
-
-# --------------------------------------------------
-# CALCULATE BUTTON
-# --------------------------------------------------
-
 calculate_button = tk.Button(
     input_page,
     text="CALCULATE BEAM",
@@ -567,11 +529,6 @@ table_button = tk.Button(
     command=lambda: show_page("table")
 )
 table_button.pack(pady=10)
-
-
-# --------------------------------------------------
-# START APPLICATION
-# --------------------------------------------------
 
 show_page("input")
 
